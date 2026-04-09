@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>아파트 실거래 피드</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="title-row">
+                <span class="blinking-dot"></span>
+                <h1>지금 계약중</h1>
+            </div>
+            <p class="subtitle">전국 아파트 실거래 · 오늘 기준</p>
+        </header>
+
+        <!-- Notification Banner -->
+        <div class="notification-banner">
+            <p>방금 강남구 도곡동에서 <strong>35억</strong> 계약이 체결됐습니다</p>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-value">147</div>
+                <div class="stat-label">오늘 거래</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">9.2억</div>
+                <div class="stat-label">평균 금액</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value text-up">+3.1%</div>
+                <div class="stat-label">전월比</div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-container">
+            <button class="filter-btn active">전체</button>
+            <button class="filter-btn">서울</button>
+            <button class="filter-btn">경기</button>
+            <button class="filter-btn">10억+</button>
+            <button class="filter-btn">30억+</button>
+        </div>
+
+        <div class="section-title">실시간 피드</div>
+
+        <!-- Live Feed -->
+        <div class="feed-container" id="feedContainer">
+            <!-- Items will be injected here via JS -->
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="action-btn primary">카카오로 공유</button>
+            <button class="action-btn secondary">내 동네 설정</button>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

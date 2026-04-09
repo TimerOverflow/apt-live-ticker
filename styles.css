@@ -1,0 +1,330 @@
+:root {
+    --bg-main: #242424; 
+    --bg-card: #2c2c2c; 
+    --bg-banner: #fff4e0; 
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --text-banner: #a07a4a;
+    --text-banner-strong: #966115;
+    --accent-red: #ff3b30;
+    --accent-blue-bg: #2b3d5b;
+    --accent-blue-text: #6ea4e8;
+    --up-color: #ff5b5b;
+    --down-color: #8db5ff;
+    --font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', sans-serif;
+    --card-border: 1px solid #3a3a3a;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: #121212;
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 420px;
+    background-color: var(--bg-main);
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    padding: 24px 20px 16px;
+}
+
+.title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.blinking-dot {
+    width: 10px;
+    height: 10px;
+    background-color: var(--accent-red);
+    border-radius: 50%;
+    animation: blink 2s infinite ease-in-out;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+}
+
+h1 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.notification-banner {
+    background-color: var(--bg-banner);
+    color: var(--text-banner);
+    padding: 16px 20px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.notification-banner strong {
+    color: var(--text-banner-strong);
+    font-weight: 700;
+}
+
+.stats-container {
+    display: flex;
+    gap: 12px;
+    padding: 20px;
+    border-bottom: 1px solid #333;
+}
+
+.stat-card {
+    flex: 1;
+    background-color: var(--bg-card);
+    border-radius: 12px;
+    padding: 16px 0;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+}
+
+.stat-value {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.text-up {
+    color: var(--text-primary);
+}
+
+.stat-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.filter-container {
+    padding: 20px 20px 0;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+}
+
+.filter-container::-webkit-scrollbar {
+    display: none;
+}
+
+.filter-btn {
+    background-color: transparent;
+    color: var(--text-secondary);
+    border: 1px solid #555;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.filter-btn.active {
+    background-color: var(--accent-blue-bg);
+    color: var(--accent-blue-text);
+    border-color: var(--accent-blue-bg);
+}
+
+.filter-btn:hover:not(.active) {
+    background-color: #333;
+}
+
+.section-title {
+    padding: 20px 20px 10px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.feed-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.feed-item {
+    padding: 16px 20px;
+    border-top: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    transition: background-color 0.2s;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.feed-item:hover {
+    background-color: #2a2a2a;
+}
+
+.feed-item.new-item {
+    animation: slideDownFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.feed-item.highlight-bg {
+    background-color: #f0f7fd; 
+    color: #111;
+}
+
+.feed-item.highlight-bg:hover {
+    background-color: #e5eff8;
+}
+
+.feed-item.highlight-bg .feed-meta,
+.feed-item.highlight-bg .feed-time {
+    color: #777;
+}
+
+.feed-item.highlight-bg .price {
+    color: #111;
+}
+
+.feed-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.apt-name {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.feed-meta {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.feed-time {
+    font-size: 12px;
+    color: #888;
+    margin-top: 4px;
+}
+
+.feed-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.price {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.badge {
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+.badge.up {
+    color: var(--up-color);
+    background-color: rgba(255, 91, 91, 0.1);
+}
+
+.badge.down {
+    color: var(--down-color);
+    background-border: 1px solid transparent;
+    background-color: rgba(141, 181, 255, 0.1);
+}
+
+.badge.new-high {
+    color: #3b6bdc;
+    background-color: #e5edf9;
+    border: 1px solid #ccd8f5;
+}
+
+/* highlight-bg card badge adjustments */
+.feed-item.highlight-bg .badge.up {
+    background-color: #ffefea;
+    color: #e03e3e;
+}
+
+@keyframes slideDownFade {
+    0% {
+        opacity: 0;
+        max-height: 0;
+        transform: translateY(-20px);
+        padding-top: 0;
+        padding-bottom: 0;
+        border-top-color: transparent;
+    }
+    100% {
+        opacity: 1;
+        max-height: 120px;
+        transform: translateY(0);
+        padding-top: 16px;
+        padding-bottom: 16px;
+        border-top-color: #333;
+    }
+}
+
+.action-buttons {
+    display: flex;
+    gap: 12px;
+    padding: 24px 20px;
+    border-top: 1px solid #333;
+}
+
+.action-btn {
+    flex: 1;
+    padding: 14px 0;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.1s, opacity 0.2s;
+}
+
+.action-btn:active {
+    transform: scale(0.98);
+}
+
+.action-btn:hover {
+    opacity: 0.9;
+}
+
+.action-btn.primary {
+    background-color: #24354f;
+    color: #8daed5;
+}
+
+.action-btn.secondary {
+    background-color: transparent;
+    color: #ccc;
+    border: 1px solid #444;
+}
